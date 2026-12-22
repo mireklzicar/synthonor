@@ -14,9 +14,9 @@ for candidate in (SYNTHONOR_ROOT / "src",):
 from synthonor import FingerprintSpec  # noqa: E402
 
 
-DEFAULT_TSV_PATH = SYNTHONOR_ROOT / "src" / "synthonor" / "data" / "synthon_space_1M.tsv"
-DEFAULT_REACTIONS_PATH = SYNTHONOR_ROOT / "src" / "synthonor" / "data" / "synthon_space_1M.reactions.tsv"
-DEFAULT_CACHE_OUTPUT_DIR = SYNTHONOR_ROOT / "results" / "bundled_1M_fingerprint_caches"
+DEFAULT_TSV_PATH = SYNTHONOR_ROOT / "src" / "synthonor" / "data" / "uspto_demo_1m_v1.tsv"
+DEFAULT_REACTIONS_PATH = SYNTHONOR_ROOT / "src" / "synthonor" / "data" / "uspto_demo_1m_v1.reactions.tsv"
+DEFAULT_CACHE_OUTPUT_DIR = SYNTHONOR_ROOT / "results" / "uspto_demo_1m_v1_fingerprint_caches"
 DEFAULT_BENCHMARK_OUTPUT_DIR = SYNTHONOR_ROOT / "results" / "full_product_retrieval_fingerprint_kinds"
 
 BIT_FINGERPRINT_SPECS = (

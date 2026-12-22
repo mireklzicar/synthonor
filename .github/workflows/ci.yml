@@ -67,12 +67,12 @@ jobs:
 
           with zipfile.ZipFile(wheel_path) as wheel:
               wheel_names = set(wheel.namelist())
-          assert "synthonor/data/synthon_space_1M.tsv" in wheel_names
+          assert "synthonor/data/uspto_demo_1m_v1.tsv" in wheel_names
           assert not any(".synthon_fp_cache." in name for name in wheel_names)
 
           with tarfile.open(sdist_path, "r:gz") as sdist:
               sdist_names = set(sdist.getnames())
-          assert any(name.endswith("src/synthonor/data/synthon_space_1M.tsv") for name in sdist_names)
+          assert any(name.endswith("src/synthonor/data/uspto_demo_1m_v1.tsv") for name in sdist_names)
           assert not any(".synthon_fp_cache." in name for name in sdist_names)
           print("artifact contents look correct")
           PY
