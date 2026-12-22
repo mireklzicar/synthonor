@@ -126,7 +126,7 @@ def _assemble_product_from_reaction(
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Benchmark SynthonOR fingerprint families against exact full-product retrieval on the bundled synthon_space_1M slice."
+        description="Benchmark SynthonOR fingerprint families against exact full-product retrieval on the bundled uspto_demo_1m_v1 slice."
     )
     parser.add_argument("--tsv-space", type=Path, default=DEFAULT_TSV_PATH, help="Bundled synthon TSV path.")
     parser.add_argument(

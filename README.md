@@ -10,20 +10,37 @@ Open source synthon similarity search with a bitwise OR strategy and support of 
 ## Install
 
 ```bash
-pip install synthonor
+pip install "synthonor>=0.3.0"
 ```
 
-## Database Availability
+## Example data
 
-SynthonOR expects a tab-separated table with these concepts:
+The table columns are `smiles`, `synthon_id`, `position` and `reaction_id`.
 
-```text
-smiles  synthon_id  position  reaction_id
-```
+### USPTO demo v1
 
-The package ships with a bundled example synthon slice (`synthon_space_1M.tsv`).
-The repo also includes the matching reaction schema table used by the exact
-benchmark script.
+The two TSVs describe **1,000,000 combinations** from 11,570 rows in 32 groups.
+Groups r1–r30 have 125 × 250 choices each. Groups r31 and r32 have
+125 × 10 × 25 choices each. Matching U and Np markers define single-bond
+joins. The reaction table supplies two connector-joining patterns. Counts
+refer to routes. They do not establish distinct molecules, experimental
+feasibility or commercial availability.
+
+The fragments derive from Daniel Lowe's [Chemical reactions from US patents
+(1976–Sep2016), v1](https://doi.org/10.6084/m9.figshare.5104873.v1), grants
+archive 8664379, registered as [CC0 1.0](https://api.datacite.org/dois/10.6084/m9.figshare.5104873.v1).
+The source archive SHA-256 is
+`d10f8ecb013d3f7bc85abdf6a8c5da8a7dd992931c1fda5db14fbd764343bc4e`.
+Product structures were sampled, screened, fragmented and grouped by compatible
+attachment sites. This demo selects one layout per group and assigns new row IDs.
+The groups and joins are computational examples derived for this demo.
+Use both versioned files together. Rebuild indexes and learned models when
+switching datasets. Old scores and row IDs are not comparable.
+
+| File | SHA-256 |
+| --- | --- |
+| `uspto_demo_1m_v1.tsv` | `279a0a8ded3cb6370b17c314e6f516a9d5a4f23d2dc6f498bc7cee0333cb5a5b` |
+| `uspto_demo_1m_v1.reactions.tsv` | `64b8a099d316d66f3057bf639fea5a36e4cd5a7802042322081aea6997d291db` |
 
 ## Quick Start (Python)
 
@@ -61,11 +78,6 @@ from synthonor import query_fingerprint_from_smiles, search_fingerprint
 query_fp = query_fingerprint_from_smiles("CCN1CCN(CC1)C(=O)c1ccccc1", index.fingerprint_spec)
 hits = search_fingerprint(query_fp, index, min_score=0.35, preset="very_accurate")
 ```
-
-## Benchmark Snapshot
-
-In the `chembl_33_100` benchmark, `100` ChEMBL molecules were searched against `FreedomSpace_140bn_2025-07`, the top `100` assembled neighbors per query were collected, and exact Morgan `2048`-bit (`ECFP4`-style) Tanimoto similarities were recomputed on the returned products for an apples-to-apples comparison; the count-matched distribution below shows `synthonor` shifted clearly to the right of `SpaceLight` and `FTrees`, meaning it retrieves more fingerprint-similar molecules on this slice on average (mean count-matched Tanimoto `0.427` vs `0.371` for `SpaceLight` and `0.266` for `FTrees`).
-
 
 ## CLI
 
@@ -130,26 +142,6 @@ Repo-only artifacts that are not installed by default:
 - notebooks in `notebooks/`
 - local test/result outputs
 
-## Benchmark Snapshot
-
-Headline results below come from the exact full-product benchmark on the
-bundled `synthon_space_1M.tsv` slice (`6273` synthons, `42` reactions), using
-the matching bundled reaction schema table and `10` deterministic queries.
-
-| fingerprint | fast overlap | fast wall time / query (s) | accurate overlap | accurate wall time / query (s) |
-| --- | ---: | ---: | ---: | ---: |
-| `ecfp4` | `56.2` | `0.963` | `63.9` | `7.337` |
-| `ecfp6` | `49.7` | `0.925` | `56.6` | `7.376` |
-| `topological_torsion` | `30.2` | `0.874` | `33.4` | `7.455` |
-| `rdkit` | `20.9` | `1.110` | `25.4` | `7.520` |
-| `atom_pair` | `9.8` | `1.202` | `13.8` | `7.572` |
-| `patternfp` | `2.2` | `1.215` | `2.2` | `7.509` |
-
-- `fast` is now the default because it captures most of the retrieval quality
-  at roughly `1 s/query` on this bundled example.
-- `accurate` improves overlap further, but costs about `7.3-7.6 s/query`.
-- `ecfp4` remains the strongest overall default fingerprint on this benchmark.
-
 ## Reproducible Scripts
 
 From the repo root you can materialize the bundled synthon caches for every
@@ -160,7 +152,7 @@ python scripts/build_example_fingerprint_caches.py
 ```
 
 And you can run the exact full-product retrieval benchmark on the bundled
-`synthon_space_1M` slice without relying on sibling repos:
+`uspto_demo_1m_v1` slice without relying on sibling repos:
 
 ```bash
 python scripts/run_exact_full_product_retrieval.py

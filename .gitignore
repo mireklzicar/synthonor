@@ -208,7 +208,7 @@ __marimo__/
 
 # synthonor project artifacts / large payloads
 /data/*
-!/data/synthon_space_1M.tsv
+*.synthon_fp_cache.*
 /results/
 /notebooks/_generated/
 
