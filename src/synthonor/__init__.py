@@ -1,4 +1,4 @@
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from synthonor.fingerprints import FingerprintSpec
 from synthonor.resources import example_space_path

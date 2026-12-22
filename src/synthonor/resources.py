@@ -43,11 +43,11 @@ def _default_example_dir() -> Path:
 
 def example_space_path() -> Path:
     """Return a stable writable path to the bundled example synthon TSV."""
-    target_path = _default_example_dir() / "synthon_space_1M.tsv"
+    target_path = _default_example_dir() / "uspto_demo_1m_v1.tsv"
     if target_path.exists() and target_path.stat().st_size > 0:
         return _ContextCompatiblePath(target_path)
 
-    resource = files("synthonor.data").joinpath("synthon_space_1M.tsv")
+    resource = files("synthonor.data").joinpath("uspto_demo_1m_v1.tsv")
     with as_file(resource) as resolved_path:
         copyfile(Path(resolved_path), target_path)
     return _ContextCompatiblePath(target_path)
